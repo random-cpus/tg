@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- SEO Meta Tags -->
+    <title>PredictPro - Winning Sports Predictions Delivered Daily</title>
+    <meta name="description" content="Get real-time sports predictions, high-accuracy match analysis, and premium winning insights directly on Telegram. Join the elite network of successful bettors with PredictPro." />
+    <meta name="keywords" content="sports predictions, match analysis, telegram betting insights, soccer tips, football predictions, live probability, match heatmap" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="PredictPro - Winning Sports Predictions Delivered Daily" />
+    <meta property="og:description" content="Get real-time sports predictions, high-accuracy match analysis, and premium winning insights directly on Telegram." />
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:title" content="PredictPro - Winning Sports Predictions Delivered Daily" />
+    <meta property="twitter:description" content="Get real-time sports predictions, high-accuracy match analysis, and premium winning insights directly on Telegram." />
+
+    <!-- Google Fonts: Outfit (headings/numbers) & Inter (UI/body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📈</text></svg>" />
+  </head>
+  <body>
+    <!-- Background Canvas for Glowing Particles and Star Field -->
+    <canvas id="stars-canvas"></canvas>
+    
+    <div id="app">
+
+
+      <!-- Main Hero Section -->
+      <main class="hero-section">
+        <div class="hero-container">
+          
+          <!-- Left Column: Content & CTA -->
+          <div class="hero-content">
+            <div class="tag-badge" id="promo-tag">
+              <span class="tag-dot"></span>
+              <span class="tag-text">DAILY MATCH PREDICTIONS | 90% ACCURACY INSIGHTS</span>
+            </div>
+            
+            <h1 class="hero-title" id="main-hero-title">
+              Winning Sports Predictions <span class="gradient-text">Delivered Daily</span>
+            </h1>
+            
+            <p class="hero-subtitle" id="main-hero-desc">
+              Real-time sports predictions, match analysis, and premium winning insights directly on Telegram. Join the elite network of successful bettors.
+            </p>
+            
+            <div class="hero-cta-wrapper">
+              <a href="https://t.me/predictpro_channel" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-glow" id="btn-free-telegram">
+                <!-- Telegram Icon (Paper Airplane) -->
+                <svg class="icon-send" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15.45-3.32 13.91-3.48 14.54-.08.31-.24.5-.47.53-.23.03-.46-.07-.63-.22-.5-.43-3.69-3.21-4.44-3.87-.27-.24-.26-.52.02-.79.62-.6 5.48-5.32 5.75-5.63.15-.17.15-.3-.02-.32-.23-.02-6.52 4.14-7.3 4.63-.3.19-.58.23-.78.17-.23-.07-1.4-.46-2.08-.68-.53-.17-.85-.27-.81-.59.02-.17.24-.34.66-.52 4.15-1.81 12.35-5.26 13.56-5.73.5-.2.89-.13.97.28z"/>
+                </svg>
+                <span>Join Free Telegram</span>
+              </a>
+            </div>
+            
+            <!-- Statistics Row -->
+            <div class="stats-row" id="stats-container">
+              <div class="stat-item" id="stat-members">
+                <span class="stat-val">10K+</span>
+                <span class="stat-lbl">Members</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-item" id="stat-predictions">
+                <span class="stat-val">Daily</span>
+                <span class="stat-lbl">Predictions</span>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="stat-item" id="stat-instant">
+                <span class="stat-val"><span class="emoji">⚡</span> Instant</span>
+                <span class="stat-lbl">Telegram Access</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive 3D Mockup -->
+          <!-- Right Column: Mockup Image -->
+          <div class="hero-visual" id="hero-3d-visual">
+            <img src="/src/assets/dashboard.png" class="dashboard-img-mock" alt="PredictPro Sports Betting Dashboard Live Probability Match Heatmap" id="dashboard-mockup-image" />
+          </div>
+
+        </div>
+      </main>
+
+
+    </div>
+
+    <!-- Script loading -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

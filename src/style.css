@@ -1,0 +1,473 @@
+/* ==========================================================================
+   PredictPro Premium Style Sheet - Clean Mockup Design Edition
+   ========================================================================== */
+
+/* Google Fonts Imports loaded in HTML */
+:root {
+  /* Color Tokens */
+  --bg-space: #030712;
+  --bg-deep-navy: #050d1a;
+  
+  --accent-green: #2efb45;
+  --accent-green-rgb: 46, 251, 69;
+  --accent-green-dim: #ccffc4;
+  --accent-cyan: #00e5ff;
+  
+  --text-white: #ffffff;
+  --text-gray-main: #e2e8f0;
+  --text-muted: #8a9bb2;
+  
+  /* Styling Variables */
+  --glass-bg: rgba(9, 21, 40, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-blur: blur(14px);
+  
+  --primary-glow: rgba(46, 251, 69, 0.4);
+  --shadow-card: 0 25px 60px rgba(0, 0, 0, 0.6);
+  
+  --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ==========================================================================
+   1. Core Reset & Background
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: var(--bg-space);
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-gray-main);
+  background-color: var(--bg-space);
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Star field & Nebula background canvas */
+#stars-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Main app content overlay */
+#app {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  justify-content: center;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button {
+  font-family: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+/* Logo, Header, and Navigation styles removed */
+
+/* Common Button Styles */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-secondary {
+  background-color: var(--accent-green-dim);
+  color: #0d1e11;
+  padding: 0.6rem 1.4rem;
+  font-size: 0.9rem;
+  border: 1px solid rgba(46, 251, 69, 0.2);
+}
+
+.btn-secondary:hover {
+  background-color: var(--text-white);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.15);
+}
+
+.btn-primary {
+  background-color: var(--accent-green);
+  color: #040c05;
+  padding: 0.9rem 2.2rem;
+  font-size: 1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  border: 1px solid rgba(46, 251, 69, 0.3);
+  
+  /* Continuous premium attention-grabbing wobble */
+  animation: cta-wobble 5.5s infinite ease-in-out;
+  transform-origin: center;
+}
+
+.btn-primary:hover {
+  background-color: #4aff61;
+  transform: translateY(-3px) scale(1.03);
+  animation: none; /* Stop wobble on hover to make it stable for clicking */
+}
+
+.btn-glow:hover {
+  box-shadow: 0 0 35px var(--primary-glow);
+}
+
+/* Mobile toggle style removed */
+
+/* ==========================================================================
+   3. Hero Section Grid Layout
+   ========================================================================== */
+.hero-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 4rem 0;
+}
+
+.hero-container {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0 3rem;
+  display: grid;
+  grid-template-columns: 1.1fr 1.4fr;
+  gap: 4.5rem;
+  align-items: center;
+  width: 100%;
+}
+
+/* --- Left Column Elements --- */
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  z-index: 5;
+}
+
+.tag-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  align-self: flex-start;
+  background: rgba(9, 21, 40, 0.5);
+  border: 1px solid var(--glass-border);
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  backdrop-filter: var(--glass-blur);
+}
+
+.tag-dot {
+  width: 6px;
+  height: 6px;
+  background-color: var(--accent-green);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent-green);
+  display: inline-block;
+  animation: pulse-green 2s infinite alternate;
+}
+
+.tag-text {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: 3.7rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text-white);
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #e1ffda 0%, #2efb45 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: block;
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 540px;
+  margin-bottom: 2.2rem;
+}
+
+.hero-cta-wrapper {
+  margin-bottom: 3.5rem;
+  align-self: flex-start;
+}
+
+/* Stats styling */
+.stats-row {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.stat-val {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-white);
+  letter-spacing: -0.01em;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.stat-val .emoji {
+  font-size: 1.4rem;
+}
+
+.stat-lbl {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.stat-divider {
+  width: 1px;
+  height: 35px;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================================================
+   4. Right Column: Static Tilted 3D Mockup Image
+   ========================================================================== */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  position: relative;
+  z-index: 5;
+  perspective: 1200px;
+}
+
+.dashboard-img-mock {
+  width: 100%;
+  max-width: 860px; /* Premium larger dashboard visual */
+  height: auto;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-card);
+  
+  /* Premium 3D perspective matrix tilt */
+  transform: rotateY(-11deg) rotateX(5deg) rotateZ(-1deg);
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.6s ease;
+  transform-style: preserve-3d;
+}
+
+.hero-visual:hover .dashboard-img-mock {
+  /* Subtle interaction rotation on hover */
+  transform: rotateY(-4deg) rotateX(2deg) rotateZ(0deg) scale(1.025);
+  box-shadow: 0 35px 85px rgba(46, 251, 69, 0.15);
+}
+
+/* Footer Section Removed */
+
+/* ==========================================================================
+   6. Keyframe Animations
+   ========================================================================== */
+@keyframes pulse-green {
+  0% {
+    opacity: 0.7;
+    box-shadow: 0 0 5px rgba(46, 251, 69, 0.4);
+  }
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 15px rgba(46, 251, 69, 0.8);
+  }
+}
+
+/* Eye-catching premium wobble & left-to-right sliding animation */
+@keyframes cta-wobble {
+  0%, 100% {
+    transform: translateX(0) scale(1);
+  }
+  2% {
+    transform: translateX(-4px) rotate(-1.5deg) scale(1.02);
+  }
+  4% {
+    transform: translateX(3px) rotate(1.2deg) scale(1.02);
+  }
+  6% {
+    transform: translateX(-3px) rotate(-1deg) scale(1.02);
+  }
+  8% {
+    transform: translateX(2px) rotate(0.6deg) scale(1.02);
+  }
+  10% {
+    transform: translateX(0) scale(1.02);
+  }
+  12% {
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* ==========================================================================
+   7. Media Queries (Mobile Responsiveness)
+   ========================================================================== */
+
+/* Tablet & Large Viewports (max-width: 1024px) */
+@media screen and (max-width: 1024px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 5.5rem;
+    text-align: center;
+    padding-top: 2rem;
+  }
+  
+  .tag-badge {
+    align-self: center;
+  }
+  
+  .hero-subtitle {
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .hero-cta-wrapper {
+    align-self: center;
+  }
+  
+  .stats-row {
+    justify-content: center;
+  }
+  
+  /* Flatten the 3D rotation on tablets/mobiles to make it natural and readable */
+  .dashboard-img-mock {
+    transform: rotateY(0deg) rotateX(0deg) rotateZ(0deg) !important;
+  }
+  
+  .hero-visual:hover .dashboard-img-mock {
+    transform: rotateY(0deg) rotateX(0deg) rotateZ(0deg) scale(1) !important;
+  }
+}
+
+/* Standard Mobile Viewports (max-width: 768px) */
+@media screen and (max-width: 768px) {
+  html {
+    font-size: 15px;
+  }
+
+  /* Mobile header styles removed */
+
+  /* Font updates */
+  .hero-title {
+    font-size: 3.2rem; /* Significantly increased for a premium heavy typography look */
+    line-height: 1.15;
+  }
+  
+  .hero-subtitle {
+    font-size: 1rem;
+    margin-bottom: 1.8rem;
+  }
+
+  /* Stats aligned horizontally in phone/tablet view */
+  .stats-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    width: 100%;
+    margin: 0 auto;
+  }
+  
+  .stat-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .stat-val {
+    font-size: 1.4rem;
+  }
+
+  .stat-lbl {
+    font-size: 0.8rem;
+  }
+
+  .stat-divider {
+    display: block;
+    width: 1px;
+    height: 30px;
+    background-color: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Mobile footer styles removed */
+}
+
+/* Small Smart Phone Viewports (max-width: 480px) */
+@media screen and (max-width: 480px) {
+  .hero-container {
+    padding: 0 1.2rem;
+    gap: 4rem;
+  }
+
+  .hero-title {
+    font-size: 2.8rem; /* Significantly increased for small phones */
+  }
+
+  /* Stats layout in same line on small phones */
+  .stats-row {
+    gap: 0.6rem; /* Snug fit for narrow screens */
+  }
+  
+  .stat-val {
+    font-size: 1.15rem;
+    white-space: nowrap;
+  }
+  
+  .stat-lbl {
+    font-size: 0.72rem;
+  }
+
+  .stat-divider {
+    height: 22px;
+  }
+}
